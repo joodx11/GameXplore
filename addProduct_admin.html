@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add New Product</title>
+    <style type="text/css">
+        body {
+        background-color: #17103F;
+        color: #EDEFF5;
+        text-align: center;
+        }
+        .header {
+        background-color: #17103F;
+        font-family: arial, helvetica, sans-serif;
+        border-bottom-style: double;
+        color: #EDEFF5;
+        text-align: center;
+        padding-top: 2em;
+        position: relative;
+        }
+        .logo {
+        position: absolute;
+        left: 1.8%;
+        top: 3%;
+        z-index: 3;
+        }
+        .admin-dashboard {
+        background-color: #17103F;
+        width: 80%;
+        margin: 2em auto;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(237, 239, 245, 0.5);
+        }
+        .admin-dashboard button {
+        padding: 10px 20px;
+        margin-top: 20px;
+        color: #17103F;
+        background: #EDEFF5;
+        border: none;
+        border-radius: 20px;
+        font-size: 1em;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        }
+        .admin-dashboard button:hover {
+        background: #A0A2B8;
+        }
+        table {
+        width: 100%;
+        border-collapse: collapse;
+        }
+        th, td {
+        padding: 10px;
+        border: 1px solid #EDEFF5;
+        color: #EDEFF5;
+        }
+        footer {
+        border-top-style: double;
+        border-top-color: #EDEFF5;
+        position: absolute;
+        top: 100%;
+        width: 100%;
+        background-color: #17103F;
+        color: #EDEFF5;
+        font-size: .9em;
+        text-align: center;
+        }
+        footer a {
+        color: #EDEFF5;
+        text-decoration: none;
+        }
+    
+        /**** Additional form style ****/
+        .form-row {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 10px;
+        }
+    
+        .form-row label {
+        margin-right: 20px; /* Space between label and input */
+        width: 20%; /* Fixed width for labels */
+        }
+    
+        .form-row .displayit {
+        flex: 1; /* Takes the remaining space */
+        }
+    
+        .form-row input, .form-row select {
+        width: 100%; /* Full width within .displayit */
+        padding: 8px;
+        border-radius: 5px;
+        border: none;
+        background-color: #EDEFF5;
+        color: #17103F;
+        }
+    
+        .button-row {
+        display: flex;
+        justify-content: flex-end;
+        }
+        .backButton {
+        text-decoration: none!important;
+        color: black;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Add New Product</h1>
+    </div>
+    <div class="admin-dashboard">
+        <form action="./php/addProduct_admin.php" method="post" enctype="multipart/form-data">
+            <div class="displayit">
+                <div class="form-row">
+                    <label for="productType">Type:</label>
+                    <div class="displayit">
+                        <select id="productType" name="productType" required>
+                            <option value="">Select Type</option>
+                            <option value="toy">Toy</option>
+                            <option value="e-game">E-Game</option>
+                        </select>
+                    </div>
+                </div>
+        
+                <div id="productGenderContainer" class="form-row" style="display: none!important;">
+                    <label for="productGender">Gender:</label>
+                    <div class="displayit">
+                        <select id="productGender" name="productGender">
+                            <option value="girl">Girl</option>
+                            <option value="boy">Boy</option>
+                        </select>
+                    </div>
+                </div>
+        
+                <div id="productYearContainer" class="form-row" style="display: none!important;">
+                    <label for="productYear">Year:</label>
+                    <div class="displayit">
+                        <select id="productYear" name="productYear">
+                            <option value="0">0-18 months</option>
+                            <option value="24">24-36 months</option>
+                            <option value="3">3-5 years</option>
+                            <option value="6">6-8 years</option>
+                            <option value="9">9-11 years</option>
+                            <option value="12">+12 years</option>
+                        </select><br>
+                    </div>
+                </div>
+        
+                <div id="commonFields" style="display: none!important;">
+                    <div class="form-row">
+                        <label for="productName">Product Name:</label>
+                        <div class="displayit">
+                            <input type="text" id="productName" name="productName" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <label for="productPrice">Price:</label>
+                            <input type="number" id="productPrice" name="productPrice" step="0.01" required>
+                    </div>
+                    <div class="form-row">
+                        <label for="productStock">Stock:</label>
+                        <input type="number" id="productStock" name="productStock" required>
+                    </div>
+                    <div class="form-row">
+                        <label for="productImage">Product Image:</label>
+                        <input type="file" id="productImage" name="productImage">
+                    </div>
+                </div>
+            </div>
+                <div class="form-row button-row">
+                    <button type="submit">Add Product</button>
+                </div>
+        </form>
+        <button><a class="backButton" href="./manageProducts_admin.html">Back</a></button>
+    </div>
+    <script src="js/admin.js"></script>
+</body>
+</html>

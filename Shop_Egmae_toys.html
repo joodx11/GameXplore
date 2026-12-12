@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<!-- Done by Sara Alrammah-->
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Shop Toys</title>
+    <style type="text/css">
+        .header {
+            background-color: #17103F;
+            border-bottom-style: double;
+            border-bottom-color: #EDEFF5;
+        }
+
+        .Hbody {
+            background-color: #EDEFF5;
+            font-family: arial, helvetica, sans-serif;
+            overflow: scroll;
+        }
+
+        .Hplogo {
+            position: relative;
+            left: 1.8%;
+            top: 3%;
+        }
+
+        .Hnav {
+            position: relative;
+            left: 25%;
+            bottom: .9em;
+            display: inline;
+        }
+
+        .Hlinks {
+            position: relative;
+            padding-right: 40px;
+            padding-left: 40px;
+            text-decoration: none;
+            color: #EDEFF5;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        .Hlinks:hover {
+            background-color: #B57AE9;
+            color: #EDEFF5;
+        }
+
+        .searchdiv {
+            position: absolute;
+            right: 30%;
+            top: 3%;
+            border: none;
+            display: flex;
+        }
+
+        .searchtext {
+            width: 450px;
+            height: 31px;
+        }
+
+        .searchbutton {
+            background-color: #EDEFF5;
+            color: #313146;
+            padding: 5px 10px;
+            margin-right: 16px;
+            margin-left: 1.8px;
+            margin-top: 2.2px;
+            font-size: 12px;
+            font-weight: bold;
+            height: 33.5px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .signbutton {
+            position: absolute;
+            right: 7%;
+            top: 3.1%;
+        }
+        
+
+        .cart {
+            position: absolute;
+            right: 3.5%;
+            top: 3.1%;
+        }
+
+        .container {
+            position: relative;
+            top: 1.5%;
+            background-color: #17103F;
+            margin: auto;
+            width: 700px;
+            height: auto;
+            /* Changed to auto to accommodate varying content */
+            border-radius: 10px;
+            color: #EDEFF5;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            box-shadow: 0 0 40px -10px #000;
+            text-align: center;
+            /* Center align content */
+            padding-bottom: 20px;
+            /* Added padding to create space for buttons */
+        }
+
+        .button-row {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .send {
+            border: none;
+            background-color: #17103F;
+            color: #EDEFF5;
+            font-family: sans-serif;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .send:hover {
+            background-color: #B57AE9;
+        }
+
+        /* Hide additional buttons by default */
+        .additional-buttons {
+            display: none;
+            flex-wrap: wrap;
+        }
+
+        /* Adjust the width to accommodate two buttons in a row */
+        .additional-buttons label {
+            width: 48%;
+            margin: 5px;
+        }
+
+        /* Add this to your existing CSS */
+        .toy-container {
+            display: flex;
+            /* flex-direction: column; */
+            flex-wrap: wrap;
+            justify-content: center;
+            align-self: center;
+        }
+
+        .toy-card {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin: 10px;
+            padding: 15px;
+            width: calc(33.33% - 20px);
+            /* Adjust width for three cards in a row */
+            box-sizing: border-box;
+            /* Ensure padding and border are included in width */
+            height: auto;
+            /* Adjust height as needed */
+        }
+
+        .toy-card img {
+            max-width: 55%;
+            height: 50%;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            margin-left: 30%;
+
+        }
+
+        .toy-info {
+            text-align: center;
+        }
+
+        .toy-info p {
+            margin: 5px 0;
+        }
+        footer{
+            width: 100%;
+            height: 100%;
+			background-color:#17103F;
+	        color:#EDEFF5 ;
+			font-size:.9em;
+			text-align: center;
+            align-items: flex-end;
+            justify-content: center;
+            margin-top: 25%;
+	
+	}
+    .add-to-cart-button {
+            background-color: #17103F;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 4px 2px;
+            transition-duration: 0.4s;
+            cursor: pointer;
+            border-radius: 8px;
+        }
+
+        .add-to-cart-button:hover { 
+            background-color: #46406f;
+        }
+
+        .add-to-cart-button img {
+            width: 20px; /* Adjust the width of the icon */
+            margin-right: 5px; /* Adjust the spacing between the icon and text */
+        }
+    </style>
+</head>
+
+<body class="Hbody">
+    <header class="header">
+        <a href="index.php"><img src=".\Assests\logo_white_font.png" alt="GameXplore" width="230" height="140"
+                class="Hplogo"></a>
+        <div>
+            <nav class="Hnav">
+                <a href="index.php#AboutUs" class="Hlinks">About Us</a>
+                <a href="shop_toys.html" class="Hlinks">Shop Toys</a>
+                <a href="Shop_Egmae_toys.html" class="Hlinks">Shop E-games</a>
+                <a href="ContactUs.html" class="Hlinks">Contact Us</a>
+            </nav>
+            <div class="searchdiv">
+                <form action="#">
+                    <input type="text" placeholder="Looking for something specific?.." size="20" class="searchtext">
+                    <button type="submit" class="searchbutton">Search</button>
+                </form>
+            </div>
+            <div>
+                <a href="signup.php" class="signbutton">
+                    <img src=".\Assests\sign in icon.png" alt="sign up" width="29" height="25"  title="Sign up / Register">
+                </a>
+            </div>
+            <div>
+                <a href="Cart.php" class="cart">
+                    <img src=".\Assests\cart.png" alt="Shopping bag" width="31" height="27" title="Shopping cart">
+                </a>
+            </div>
+        </div>
+    </header>
+    <div class="container">
+        <div class="contact">
+            <h1>Shop E-Games</h1>
+        </div>
+        <div class="button-row">
+
+            <label for="boy">
+                <img src="./Assests/boy.png" alt="Boy" width="40" height="30"> Boy
+            </label>
+            <input type="radio" name="gender" id="boy" class="send" value="boy">
+            <label for="girl">
+                <img src="./Assests/girls.png" alt="Girl" width="40" height="30"> Girl
+            </label>
+            <input type="radio" name="gender" id="girl" class="send" value="girl">
+
+        </div>
+    </div>
+    <!-- <div id="dummyData" style="display: flex"> -->
+    <div id="dummyData" class="toy-container"></div>
+    <div style="display: flex; justify-content: center;">
+        <footer class="footer">
+            <p>&copy; Copyright GameXplore All Rights Reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Placeholder for displaying dummy data -->
+    <!-- </div> -->
+    <script>
+        const dummyData = [ ] ;
+
+        // Sample data array
+        // const dummyData = [
+        //     { age: '0 - 18 Months', gender: 'boy', description: 'Pre-order* TopSpin 2K25 Standard Edition and receive the Under the Lights Pack, featuring Serena Williams and Roger Federer Alternate Outfits, Wilson Nightfall Bundle, and Night-Time Majors.', name: 'TopSpin 2K25', price: 'SAR: 2100', image: './Assests/ok.jpg' },
+        //     { age: '0 - 18 Months', gender: 'girl', description: 'Pre-order* TopSpin 2K25 Standard Edition and receive the Under the Lights Pack, featuring Serena Williams and Roger Federer Alternate Outfits, Wilson Nightfall Bundle, and Night-Time Majors.', name: 'TopSpin 2K25', price: 'SAR: 91000', image: './Assests/ok.jpg' },
+        //     { age: '0 - 18 Months', gender: 'boy', description: 'HOUSE is a horror adventure game where you play as a young girl exploring a dangerous house thats doing everything it can to kill you and your family. Race against time to change fate...or fall into darkness yourself.', name: 'House', price: 'SAR: 1898', image: './Assests/House.jpg' },
+        //     { age: '0 - 18 Months', gender: 'girl', description: 'HOUSE is a horror adventure game where you play as a young girl exploring a dangerous house thats doing everything it can to kill you and your family. Race against time to change fate...or fall into darkness yourself.', name: 'House', price: 'SAR: 1898', image: './Assests/House.jpg' },
+
+        //     { age: '24 - 36 Months', gender: 'boy', description: 'HOUSE is a horror adventure game where you play as a young girl exploring a dangerous house thats doing everything it can to kill you and your family. Race against time to change fate...or fall into darkness yourself.', name: 'House', price: 'SAR: 1898', image: './Assests/House.jpg' },
+        //     { age: '24 - 36 Months', gender: 'girl',description: '', name: 'Learn to Play Vol. 1 - Fruit Collect', price: 'SAR: 1000', image: './Assests/Fruit.jpg' },
+        //     { age: '24 - 36 Months', gender: 'girl',description: '4 heroines of your harem. 12 unique pictures in different locations. Interesting puzzles.You just have to relax and enjoy the game.', name: 'Anime: Japanese Goblins', price: 'SAR: 3000', image: './Assests/Japanese.jpg' },
+        //     { age: '24 - 36 Months', gender: 'boy',description: '', name: 'Learn to Play Vol. 1 - Fruit Collect', price: 'SAR: 1000', image: './Assests/Fruit.jpg' },
+        //     { age: '24 - 36 Months', gender: 'boy',description: '4 heroines of your harem. 12 unique pictures in different locations. Interesting puzzles.You just have to relax and enjoy the game.', name: 'Anime: Japanese Goblins', price: 'SAR: 7000', image: './Assests/Japanese.jpg' },
+
+        //     { age: '3 - 5 Years', gender: 'girl',description: 'Every pup is here - play as Chase, rubble, marshall, Everest, skye, rocky, zuma and tracker', name: 'Paw Patrol Mighty Pups Save Adventure Bay - PlayStation 4', price: 'SAR: 5000', image: './Assests/Patrol.jpg' },
+        //     { age: '3 - 5 Years', gender: 'girl',description: 'Train and advance your abilities of 2 wheel driving, barrel rolls and more in 6 thrilling game modes', name: 'WB Games Cars 3: Driven to Win - Playstation 4', price: 'SAR: 7000', image: './Assests/Cars.jpg' },
+        //     { age: '3 - 5 Years', gender: 'boy',description: 'Every pup is here - play as Chase, rubble, marshall, Everest, skye, rocky, zuma and tracker', name: 'Paw Patrol Mighty Pups Save Adventure Bay - PlayStation 4', price: 'SAR: 2000', image: './Assests/Patrol.jpg' },
+        //     { age: '3 - 5 Years', gender: 'boy',description: 'Train and advance your abilities of 2 wheel driving, barrel rolls and more in 6 thrilling game modes', name: 'WB Games Cars 3: Driven to Win - Playstation 4', price: 'SAR: 7000', image: './Assests/Cars.jpg' },
+        //     { age: '3 - 5 Years', gender: 'boy',description: 'Monster Jam Steel Titans - PlayStation 4', name: 'Paw Patrol Mighty Pups Save Adventure Bay - PlayStation 4', price: 'SAR: 8000', image: './Assests/Monster.jpg' },
+
+        //     { age: '6 - 8 Years', gender: 'boy', description: 'HOUSE is a horror adventure game where you play as a young girl exploring a dangerous house thats doing everything it can to kill you and your family. Race against time to change fate...or fall into darkness yourself.', name: 'House', price: 'SAR: 18898', image: './Assests/House.jpg' },
+        //     { age: '6 - 8 Years', gender: 'girl',description: '', name: 'Learn to Play Vol. 1 - Fruit Collect', price: 'SAR: 1000', image: './Assests/Fruit.jpg' },
+        //     { age: '6 - 8 Years', gender: 'girl',description: '4 heroines of your harem. 12 unique pictures in different locations. Interesting puzzles.You just have to relax and enjoy the game.', name: 'Anime: Japanese Goblins', price: 'SAR: 1000', image: './Assests/Japanese.jpg' },
+        //     { age: '6 - 8 Years', gender: 'boy',description: '', name: 'Learn to Play Vol. 1 - Fruit Collect', price: 'SAR: 1000', image: './Assests/Fruit.jpg' },
+        //     { age: '6 - 8 Years', gender: 'boy',description: '4 heroines of your harem. 12 unique pictures in different locations. Interesting puzzles.You just have to relax and enjoy the game.', name: 'Anime: Japanese Goblins', price: 'SAR: 1000', image: './Assests/Japanese.jpg' },
+
+
+
+        //     { age: '9 - 11 Years', gender: 'girl',description: 'Every pup is here - play as Chase, rubble, marshall, Everest, skye, rocky, zuma and tracker', name: 'Paw Patrol Mighty Pups Save Adventure Bay - PlayStation 4', price: 'SAR: 1000', image: './Assests/Patrol.jpg' },
+        //     { age: '9 - 11 Years', gender: 'girl',description: 'Train and advance your abilities of 2 wheel driving, barrel rolls and more in 6 thrilling game modes', name: 'WB Games Cars 3: Driven to Win - Playstation 4', price: 'SAR: 1000', image: './Assests/Cars.jpg' },
+        //     { age: '9 - 11 Years', gender: 'boy',description: 'Every pup is here - play as Chase, rubble, marshall, Everest, skye, rocky, zuma and tracker', name: 'Paw Patrol Mighty Pups Save Adventure Bay - PlayStation 4', price: 'SAR: 1000', image: './Assests/Patrol.jpg' },
+        //     { age: '9 - 11 Years', gender: 'boy',description: 'Train and advance your abilities of 2 wheel driving, barrel rolls and more in 6 thrilling game modes', name: 'WB Games Cars 3: Driven to Win - Playstation 4', price: 'SAR: 1000', image: './Assests/Cars.jpg' },
+        //     { age: '9 - 11 Years', gender: 'boy',description: 'Monster Jam Steel Titans - PlayStation 4', name: 'Paw Patrol Mighty Pups Save Adventure Bay - PlayStation 4', price: 'SAR: 1000', image: './Assests/Monster.jpg' },
+        //     { age: '9 - 11 Years', gender: 'boy', description: 'HOUSE is a horror adventure game where you play as a young girl exploring a dangerous house thats doing everything it can to kill you and your family. Race against time to change fate...or fall into darkness yourself.', name: 'House', price: 'SAR:18898', image: './Assests/House.jpg' },
+        //     { age: '9 - 11 Years', gender: 'girl',description: '', name: 'Learn to Play Vol. 1 - Fruit Collect', price: 'SAR: 1000', image: './Assests/Fruit.jpg' },
+        //     { age: '9 - 11 Years', gender: 'girl',description: '4 heroines of your harem. 12 unique pictures in different locations. Interesting puzzles.You just have to relax and enjoy the game.', name: 'Anime: Japanese Goblins', price: 'SAR: 1000', image: './Assests/Japanese.jpg' },
+        //     { age: '9 - 11 Years', gender: 'boy',description: '', name: 'Learn to Play Vol. 1 - Fruit Collect', price: 'SAR: 1000', image: './Assests/Fruit.jpg' },
+        //     { age: '9 - 11 Years', gender: 'boy',description: '4 heroines of your harem. 12 unique pictures in different locations. Interesting puzzles.You just have to relax and enjoy the game.', name: 'Anime: Japanese Goblins', price: 'SAR: 1000', image: './Assests/Japanese.jpg' },
+
+
+        //     { age: '12+ Years', gender: 'girl',description: 'Experience one-of-a-kind combat with dynamic, fast-paced RPG battles where the battlefield becomes your weapon, and anything goes.', name: 'Like a Dragon: Infinite Wealth - PlayStation 5', price: 'SAR: 1000', image: './Assests/Dragon.jpg' },
+        //     { age: '12+ Years', gender: 'boy',description: 'Experience one-of-a-kind combat with dynamic, fast-paced RPG battles where the battlefield becomes your weapon, and anything goes.', name: 'Like a Dragon: Infinite Wealth - PlayStation 5', price: 'SAR: 1000', image: './Assests/Dragon.jpg' },
+        //     { age: '12+ Years', gender: 'girl',description: 'Lose yourself in the prodigious Mount Qaf. Lose yourself in the prodigious Discover a cursed Persian-inspired world filled with larger-than-life landmarks and explore a variety of highly detailed biomes, each with their own identity, wonder, and danger.', name: 'Prince of Persia™: The Lost Crown - Standard Edition, PlayStation 5', price: 'SAR: 1000', image: './Assests/Persia.jpg' },
+        //     { age: '12+ Years', gender: 'boy',description: 'Lose yourself in the prodigious Mount Qaf. Lose yourself in the prodigious Discover a cursed Persian-inspired world filled with larger-than-life landmarks and explore a variety of highly detailed biomes, each with their own identity, wonder, and danger.', name: 'Prince of Persia™: The Lost Crown - Standard Edition, PlayStation 5', price: 'SAR: 1000', image: './Assests/Persia.jpg' },
+        //     { age: '12+ Years', gender: 'boy',description: 'EA SPORTS FC 24 is the next chapter in a more innovative future of football.', name: 'EA SPORTS FC 24 - PlayStation 5', price: 'SAR: 1000', image: './Assests/SPORTS.jpg' },
+        //     { age: '12+ Years', gender: 'girl',description: 'EA SPORTS FIFA 23 brings even more of the action and realism of football to the pitch in The World’s Game', name: 'FIFA 23 - PlayStation 5', price: 'SAR: 1000', image: './Assests/PlayStation.jpg' },
+        //     { age: '12+ Years', gender: 'boy',description: 'EA SPORTS FIFA 23 brings even more of the action and realism of football to the pitch in The World’s Game', name: 'FIFA 23 - PlayStation 5', price: 'SAR: 1000', image: './Assests/PlayStation.jpg' },
+        //     { age: '12+ Years', gender: 'boy',description: 'Cricket 24 will feature the biggest rivalry in cricket, The Ashes. Detailed cutscenes immerse the player in the moment as the Ashes tour progresses', name: 'Cricket 24 - The Official Game of the Ashes', price: 'SAR: 1000', image: './Assests/circket.jpg' },
+        //     { age: '12+ Years', gender: 'girl',description: 'Launch Edition Includes: Arachknight Suit for Peter early unlock (includes three color variants), Shadow-Spider Suit for Miles early unlock (includes three color variants), Web Grabber gadget early unlock, +3 Skill Points', name: 'MARVEL’S SPIDER-MAN 2 – PS5 Launch Edition', price: 'SAR: 1000', image: './Assests/SPIDER.jpg' },
+        //     { age: '12+ Years', gender: 'boy',description: 'Launch Edition Includes: Arachknight Suit for Peter early unlock (includes three color variants), Shadow-Spider Suit for Miles early unlock (includes three color variants), Web Grabber gadget early unlock, +3 Skill Points', name: 'MARVEL’S SPIDER-MAN 2 – PS5 Launch Edition', price: 'SAR: 1000', image: './Assests/SPIDER.jpg' }
+        // ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+        const url = 'Shop_Egmae_toys.php';  // URL of the PHP script
+
+        fetch(url)
+            .then(response => response.json())
+            .then(dataFromServer => {
+                // Assuming dataFromServer is an array of product objects
+                dataFromServer.forEach(product => {
+                    dummyData.push(product);  // Append each product to the dummyData array
+                });
+
+                console.log('Updated dummyData:', dummyData);
+                // Optional: Update the DOM or perform other actions with the updated dummyData
+            })
+            .catch(error => {
+                console.error('Error fetching data:', error);
+            });
+    });
+
+
+
+
+
+    function handleItemClick(item) {
+    // Construct the URL for item details page with URL parameters
+    const url = `item_details.html?ID=${encodeURIComponent(item.ID)}`;
+
+    // Navigate to the item details page
+    window.location.href = url;
+}
+
+         // Function to display toys based on gender selection
+    function displayToysByGender(gender) {
+        // Filter dummy data based on selected gender
+        const selectedData = dummyData.filter(item => item.gender === gender);
+
+        // Update the content with selected data
+        const dummyDataContainer = document.getElementById('dummyData');
+        dummyDataContainer.innerHTML = ''; // Clear previous content
+
+        selectedData.forEach(item => {
+            const card = document.createElement('div');
+            card.classList.add('toy-card');
+
+            const image = document.createElement('img');
+            image.src = item.image;
+            image.alt = item.name;
+            image.addEventListener('click', () => {
+            handleItemClick(item);
+        });
+
+            const info = document.createElement('div');
+            info.classList.add('toy-info');
+
+            const name = document.createElement('p');
+            name.textContent = ` ${item.name}`;
+
+            const price = document.createElement('p');
+            price.textContent = `${item.price}`;
+
+            // const description = document.createElement('p');
+            // description.textContent = ` ${item.description}`;
+            const addToCartButton = document.createElement('button');
+                addToCartButton.textContent = 'Add to Cart';
+                addToCartButton.classList.add('add-to-cart-button');
+                addToCartButton.addEventListener('click', () => {
+                    // You can add your add to cart logic here
+                    const ID = item.ID; // Make sure item.productID is defined
+                        const quantity = 1; // Default quantity, modify as needed
+                        fetch('./php/add_to_cart.php', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/x-www-form-urlencoded',
+                            },
+                            body: `productID=${ID}&quantity=${quantity}`
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            alert(data.message); // Alert with the response message
+                        });
+                });
+
+            info.appendChild(name);
+            info.appendChild(price);
+            // info.appendChild(description);
+
+            card.appendChild(image);
+            card.appendChild(info);
+            info.appendChild(addToCartButton);
+
+            dummyDataContainer.appendChild(card);
+        });
+    }
+
+    // Event listener for gender selection buttons
+    document.getElementById('boy').addEventListener('click', function () {
+        displayToysByGender('boy');
+    });
+
+    document.getElementById('girl').addEventListener('click', function () {
+        displayToysByGender('girl');
+    });
+    </script>
+
+</body>
+
+</html>

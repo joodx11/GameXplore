@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <style type="text/css">
+        body {
+            background-color: #17103F;
+            color: #EDEFF5;
+            text-align: center;
+        }
+        .header {
+            background-color: #17103F;
+            font-family: arial, helvetica, sans-serif;
+            border-bottom-style: double;
+            color: #EDEFF5;
+            text-align: center;
+            padding-top: 2em;
+            position: relative;
+        }
+        .logo {
+            position: absolute;
+            left: 1.8%;
+            top: 3%;
+            z-index: 3;
+        }
+        .admin-dashboard {
+            background-color: #17103F;
+            width: 80%;
+            margin: 2em auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(237, 239, 245, 0.5);
+        }
+        .admin-dashboard button {
+            padding: 10px 20px;
+            margin-top: 20px;
+            color: #17103F;
+            background: #EDEFF5;
+            border: none;
+            border-radius: 20px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .admin-dashboard button:hover {
+            background: #A0A2B8;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #EDEFF5;
+            color: #EDEFF5;
+        }
+        footer {
+            border-top-style: double;
+            border-top-color: #EDEFF5;
+            position: absolute;
+            top: 100%;
+            width: 100%;
+            background-color: #17103F;
+            color: #EDEFF5;
+            font-size: .9em;
+            text-align: center;
+        }
+        footer a {
+            color: #EDEFF5;
+            text-decoration: none;
+        }
+        .backButton {
+        text-decoration: none!important;
+        color: black;
+        }
+    </style>
+</head>
+<body>
+    <a href="adminaccount.html"><img src="./Assests/logo_white_font.png" alt="GameXplore img" width="230" height="140" class="logo"></a>
+    <div class="header">
+        <h1>Admin Dashboard</h1>
+        <h4>Manage your Customers accounts easily</h4>
+    </div>
+    <div class="admin-dashboard">
+        <h2>Customer Account Management</h2>
+        <table id="customerTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Email</th>
+                    <th>Phone Number</th>
+                    <th>Username</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Product rows will be added here -->
+            </tbody>
+        </table>
+        <button onclick="window.location.href='addCustomer_admin.html'">Add Customer</button>
+        <button><a class="backButton" href="../GameXplore/adminaccount.html">Back</a></button>
+    </div>
+    <script src="./js/admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Fetch customers and insert them into the table
+            fetch('./php/fetchCustomers.php')
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById('customerTable').getElementsByTagName('tbody')[0].innerHTML = html;
+            })
+            .catch(error => console.error('Error loading the customer data:', error));
+        });
+
+        // Function to handle customer editing
+        function editCustomer(customerId) {
+            window.location.href = `./php/editCustomer.php?customerId=${customerId}`;
+        }
+
+        // Function to handle customer deletion
+        function deleteCustomer(customerId) {
+            if (confirm('Are you sure you want to delete this customer?')) {
+                // Perform fetch call to delete the customer
+                fetch('./php/deleteCustomer.php', {
+                    method: 'POST',
+                    body: JSON.stringify({ customerId: customerId }),
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Customer deleted successfully!');
+                        location.reload(); // Reload the page to update the table
+                    } else {
+                        alert('Error deleting customer: ' + data.error);
+                    }
+                })
+                .catch(error => alert('Failed to delete customer: ' + error));
+            }
+        }
+    </script>
+</body>
+</html>

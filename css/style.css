@@ -1,0 +1,221 @@
+  /* header part */
+  .header { 
+    background-color: #17103F;
+    border-bottom-style: double;
+    border-bottom-color: #EDEFF5;
+}
+/* body part */
+.Hbody{
+    background-color: #17103F;
+    font-Family: arial, helvetica , sans-serif;
+    overflow: scroll ;		
+}
+/* the logo in the header */
+.Hplogo{
+    position : relative;
+    left: 1.8%;
+    top: 3%;
+}
+/* position of nav list contains 4 items */
+.Hnav{ position: relative;
+    left: 25%;
+    bottom: .9em;	
+    display: inline;
+}
+
+/* design of the 4 items in nav list */
+.Hlinks{
+    position: relative;
+    padding-right: 40px;
+    padding-left: 40px;
+    text-decoration: none;
+    color: #EDEFF5;
+    font-size:1.2em;
+    font-weight: 600;
+}
+
+.Hlinks:hover{ 
+    background-color: #B57AE9;
+    color: #EDEFF5;
+}
+
+/* search element in the header part */
+.searchdiv{ position : absolute;
+    right: 30%;
+    top: 3%;
+    border: none;
+    display: flex;
+}
+/* search text */
+.searchtext{
+    width: 450px;
+    height: 31px ;
+}
+
+.searchbutton{
+    background-color: #EDEFF5;
+    color: #313146;
+    float: right;
+    padding: 5px 10px;
+    margin-right: 16px;
+    margin-left: 1.8px;
+    margin-top: 2.2px;
+    font-size: 12px;
+    font-weight: bold;
+    height: 33.5px;
+    border: none;
+    cursor: pointer;
+}
+
+/* icons in the header */
+.signbutton{
+    position : absolute;
+    right: 7%;
+    top: 3.1%;
+}
+
+/* icons in the header */
+.cart{
+    position : absolute;
+    right: 3.5%;
+    top: 3.1%;
+}
+.hello{
+    position : absolute;
+    right: 14%;
+    top: 1.0%;
+    color: antiquewhite;
+}
+/* slideshow of ads in the body part */
+#slideshow {
+    position: relative;
+    overflow: hidden;
+    height: 540px;
+    width: 950px;
+    margin: 0 auto;
+}
+
+.slide {
+    float: left;
+    height: 540px;
+    width: 950px;
+}
+
+.slide-wrapper {
+    width: calc(950px * 2);
+    animation: slide 15s ease infinite;
+}
+
+@keyframes slide {
+    20% {
+        margin-left: 0px; }
+    40% {
+        margin-left: calc(-950px * 1);  } 
+}
+
+/* About us description */
+.aboutUs{
+    font-family: "Times New Roman";
+    font-size:1.8em;
+    text-align: justify;
+    font-weight: 450;
+    margin-left:50px;
+    margin-right:50px;
+    margin-bottom: 10px;
+    color: #EDEFF5;
+    font-family: Garamond, serif;		
+}
+/* design of aboutUs block */
+.aboutusdiv{
+    width: 100%;
+    background-color: #17103F;
+    margin-left: 0;
+    margin-right: 0;
+    border-top-width: thin;
+    border-top-style: solid;
+    border-top-color: #EDEFF5;
+    border-radius:8px;
+}
+
+/* design of brand name in aboutUs block */
+.brandName{
+    font-family: 'Brush Script MT', cursive;
+    margin: auto;
+    font-size:5.1em;
+    font-weight: 400;
+    text-align: center;
+    color: #EDEFF5;
+}
+
+/* to change the color of letter X in the brandname */
+.brandName span{
+    color:#FF5757;
+}
+
+/* for the slogan under the logo */
+.des{
+    font-size:.9em;
+    text-align: center;
+    color: #EDEFF5;
+    position: relative;
+    margin-top: 0.5%;
+}
+
+.figdiv{
+   margin: 0 auto;
+   max-height:400px;
+   display: flex;
+   overflow-x: auto;
+}
+
+.figdiv::-webkit-scrollbar{
+    width: 0;
+} 
+
+figure {
+    display: inline-block;
+    text-align: center;
+    padding: .5%;
+    margin:3px;
+}
+
+figure:hover{
+    transform: scale(1.1); /* Increase size by 10% on hover */
+}
+
+figure:hover figcaption{
+    position: absolute;
+    width: 100%;
+    transition: opacity 0.3s ease;
+}
+
+figcaption{
+    font-family:'Montserrat',sans-serif;
+    color:#EDEFF5;
+    font-weight: bold;
+    font-size:1.2em;
+}
+
+.showButton{
+    border-radius: 8px;
+    font-Family: sans-serif;
+    font-weight: 740;
+    width: 100px;
+    height: 36px;
+    margin: 0 auto;
+    text-align: center;
+    color:#EDEFF5;
+    position: relative;
+    left: 47%;
+    background-color:#FF5757;		
+}
+
+footer{
+    border-top-style: double;
+    border-top-color: #EDEFF5;
+    color: #EDEFF5;
+    font-size:.9em;
+    text-align: center;
+}
+
+

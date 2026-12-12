@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<!-- Done by Sara Alrammah-->
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Shop Toys</title>
+    <style type="text/css">
+        .header {
+            background-color: #17103F;
+            border-bottom-style: double;
+            border-bottom-color: #EDEFF5;
+        }
+
+        .Hbody {
+            background-color: #EDEFF5;
+            font-family: arial, helvetica, sans-serif;
+            overflow: scroll;
+        }
+
+        .Hplogo {
+            position: relative;
+            left: 1.8%;
+            top: 3%;
+        }
+
+        .Hnav {
+            position: relative;
+            left: 25%;
+            bottom: .9em;
+            display: inline;
+        }
+
+        .Hlinks {
+            position: relative;
+            padding-right: 40px;
+            padding-left: 40px;
+            text-decoration: none;
+            color: #EDEFF5;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        .Hlinks:hover {
+            background-color: #B57AE9;
+            color: #EDEFF5;
+        }
+
+        .searchdiv {
+            position: absolute;
+            right: 30%;
+            top: 3%;
+            border: none;
+            display: flex;
+        }
+
+        .searchtext {
+            width: 450px;
+            height: 31px;
+        }
+
+        .searchbutton {
+            background-color: #EDEFF5;
+            color: #313146;
+            padding: 5px 10px;
+            margin-right: 16px;
+            margin-left: 1.8px;
+            margin-top: 2.2px;
+            font-size: 12px;
+            font-weight: bold;
+            height: 33.5px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .signbutton {
+            position: absolute;
+            right: 7%;
+            top: 3.1%;
+        }
+
+        .cart {
+            position: absolute;
+            right: 3.5%;
+            top: 3.1%;
+        }
+
+        .container {
+            position: relative;
+            top: 1.5%;
+            background-color: #17103F;
+            margin: auto;
+            width: 700px;
+            height: auto;
+            /* Changed to auto to accommodate varying content */
+            border-radius: 10px;
+            color: #EDEFF5;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            box-shadow: 0 0 40px -10px #000;
+            text-align: center;
+            /* Center align content */
+            padding-bottom: 20px;
+            /* Added padding to create space for buttons */
+        }
+
+        .button-row {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .send {
+            border: none;
+            background-color: #17103F;
+            color: #EDEFF5;
+            font-family: sans-serif;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .send:hover {
+            background-color: #B57AE9;
+        }
+
+        /* Hide additional buttons by default */
+        .additional-buttons {
+            display: none;
+            flex-wrap: wrap;
+        }
+
+        /* Adjust the width to accommodate two buttons in a row */
+        .additional-buttons label {
+            width: 48%;
+            margin: 5px;
+        }
+
+        /* Add this to your existing CSS */
+        .toy-container {
+            display: flex;
+            /* flex-direction: column; */
+            flex-wrap: wrap;
+            justify-content: center;
+            align-self: center;
+        }
+
+        .toy-card {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin: 10px;
+            padding: 15px;
+            width: calc(33.33% - 20px);
+            /* Adjust width for three cards in a row */
+            box-sizing: border-box;
+            /* Ensure padding and border are included in width */
+            height: auto;
+            /* Adjust height as needed */
+        }
+
+        .toy-card img {
+            max-width: 55%;
+            height: 50%;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            margin-left: 30%;
+
+        }
+
+        .toy-info {
+            text-align: center;
+        }
+
+        .toy-info p {
+            margin: 5px 0;
+        }
+        footer{
+            width: 100%;
+            height: 100%;
+			background-color:#17103F;
+	        color:#EDEFF5 ;
+			font-size:.9em;
+			text-align: center;
+            align-items: flex-end;
+            justify-content: center;
+            margin-top: 19%;
+	
+	}
+    .cart-image {
+            width: 31px;
+            height: 27px;
+            /* Add any additional styles as needed */
+        }
+        .add-to-cart-button {
+            background-color: #17103F;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 4px 2px;
+            transition-duration: 0.4s;
+            cursor: pointer;
+            border-radius: 8px;
+        }
+
+        .add-to-cart-button:hover { 
+            background-color: #46406f;
+        }
+
+        .add-to-cart-button img {
+            width: 20px; /* Adjust the width of the icon */
+            margin-right: 5px; /* Adjust the spacing between the icon and text */
+        }
+    </style>
+</head>
+
+<body class="Hbody">
+    <header class="header">
+        <a href="index.php"><img src=".\Assests\logo_white_font.png" alt="GameXplore" width="230" height="140"
+                class="Hplogo"></a>
+        <div>
+            <nav class="Hnav">
+                <a href="index.php#AboutUs" class="Hlinks">About Us</a>
+                <a href="shop_toys.html" class="Hlinks">Shop Toys</a>
+                <a href="Shop_Egmae_toys.html" class="Hlinks">Shop E-games</a>
+                <a href="ContactUs.html" class="Hlinks">Contact Us</a>
+            </nav>
+            <div class="searchdiv">
+                <form action="#">
+                    <input type="text" placeholder="Looking for something specific?.." size="20" class="searchtext">
+                    <button type="submit" class="searchbutton">Search</button>
+                </form>
+            </div>
+            <div>
+                <a href="signup.php" class="signbutton">
+                    <img src=".\Assests\sign in icon.png" alt="sign iup" width="29" height="25" title="Sign up / Register">
+                </a>
+            </div>
+            <div>
+                <a href="Cart.php" class="cart">
+                    <img src=".\Assests\cart.png" alt="Shopping bag" width="31" height="27" title="Shopping cart">
+                </a>
+            </div>
+        </div>
+    </header>
+    <div class="container">
+        <div class="contact">
+            <h1>Shop Toys</h1>
+        </div>
+        <div class="button-row">
+
+            <label for="boy">
+                <img src="./Assests/boy.png" alt="Boy" width="40" height="30"> Boy
+            </label>
+            <input type="radio" name="gender" id="boy" class="send" value="boy">
+            <label for="girl">
+                <img src="./Assests/girls.png" alt="Girl" width="40" height="30"> Girl
+            </label>
+            <input type="radio" name="gender" id="girl" class="send" value="girl">
+
+        </div>
+        <div class="button-row">
+            <button class="send" id="nextButton">Next</button>
+        </div>
+        <div class="additional-buttons">
+            <input type="radio" name="additional" id="button1" class="send" value="0">
+            <label for="button1">0 - 18 Months</label>
+            <input type="radio" name="additional" id="button2" class="send" value="24">
+            <label for="button2">24 - 36 Months</label>
+            <input type="radio" name="additional" id="button3" class="send" value="3">
+            <label for="button3">3 - 5 Years</label>
+            <input type="radio" name="additional" id="button4" class="send" value="6">
+            <label for="button4">6 - 8 Years</label>
+            <input type="radio" name="additional" id="button5" class="send" value="9">
+            <label for="button5">9 - 11 Years</label>
+            <input type="radio" name="additional" id="button6" class="send" value="12">
+            <label for="button6">12+ Years</label>
+            <!-- <input type="radio" name="additional" id="button7" class="send">
+            <label for="button7">0-18 Years</label>
+            <input type="radio" name="additional" id="button8" class="send">
+            <label for="button8">0-18 Years</label>
+            <input type="radio" name="additional" id="button9" class="send">
+            <label for="button9">0-18 Years</label> -->
+        </div>
+        <div class="button-row">
+            <button class="send" id="backButton" style="display: none;">Back</button>
+        </div>
+
+    </div>
+    <!-- <div id="dummyData" style="display: flex"> -->
+    <div id="dummyData" class="toy-container">
+    </div>
+    <div style="display: flex; justify-content: center;">
+        <footer class="footer">
+            <p>&copy; Copyright GameXplore All Rights Reserved.</p>
+        </footer>
+    </div>
+
+
+   
+    <!-- Placeholder for displaying dummy data -->
+    <!-- </div> -->
+    <script>
+        const dummyData = [ ] ;
+        // Sample data array
+        // const dummyData = [
+        //     { age: '0 - 18 Months', gender: 'boy', description: 'This set is a companion to the bestselling books "A Little SPOT of Emotion Books Box Set"! This set comes with a newly released hardcover special edition "A Little SPOT of Feelings" book with all 8 Emotion plush toys!', name: 'A Little SPOT of Emotion 8 Plush Toys with Feelings Book Box Set ', price: 'SAR: 2000', image: './Assests/LittleSPOT.jpg' },
+        //     { age: '0 - 18 Months', gender: 'boy', description: 'Over 25 Surprises: Smash your way through over 25 epic surprises include slime, color changing sand, fizzing volcanos, foam, stickers, smash eggs and more!', name: 'Smashers Mega Jurassic Light Up Dino Egg (T-Rex) by ZURU Collectible Egg with Over 25 Surprises, Volcano Slime, Fossil Toy, Dinosaur Toys, T-Rex Toy for Boys and Kids', price: 'SAR:1888', image: './Assests/Smashers.jpg' },
+        //     { age: '0 - 18 Months', gender: 'girl', description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.', name: 'Sameo Handheld Video Game Console', price: 'SAR: 3000', image: './Assests/SameoHandheld.jpg' },
+        //     { age: '0 - 18 Months', gender: 'boy', description: 'Experiment with the science of sound using this electronic voice synthesizer, featuring 10 different voice modifiers', name: 'Toysmith Tech Gear Multi Voice Changer, Amplifies Voice With 8 Different Voice Effects, For Boys & Girls Ages 5+, Colors vary', price: 'SAR: 2000', image: './Assests/Toysmith.jpg' },
+        //     { age: '0 - 18 Months', gender: 'girl', description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.', name: 'Technuv® G5 500 in 1 Retro Game Box Only for 1 Player', price: 'SAR:1888', image: './Assests/Gamebox.jpg' },
+        //     { age: '0 - 18 Months', gender: 'girl', description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.', name: 'Sameo Handheld Video Game Console', price: 'SAR: 3000', image: './Assests/SameoHandheld.jpg' },
+        //     { age: '0 - 18 Months', gender: 'boy', description: 'CUSTOMIZABLE BATTLE ARENA: Slide, spin, and strike your Bakugan on this ultimate playset. Film and store your Bakugan during the action with the built-in phone holder. Use the sparring totem to change up the gameplay with new obstacles.', name: 'Bakugan Battle Arena with Exclusive Special Attack Dragonoid, Customizable, Spinning Action Figure and Playset, Kids Toys for Boys and Girls 6 and up', price: 'SAR: 2000', image: './Assests/Bakugan.jpg' },
+        //     { age: '0 - 18 Months', gender: 'girl', description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.', name: 'Technuv® G5 500 in 1 Retro Game Box Only for 1 Player', price: 'SAR:1888', image: './Assests/Gamebox.jpg' },
+        //     { age: '0 - 18 Months', gender: 'girl', description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.', name: 'Sameo Handheld Video Game Console', price: 'SAR: 3000', image: './Assests/SameoHandheld.jpg' },
+
+        //     { age: '24 - 36 Months', gender: 'boy',description: 'CRAYOLA ULTIMATE LIGHT BOARD: Features Crayola Light Up Drawing Tablet with 3 Light Effects Settings, 1 Removeable Tracing Panel, 6 Mini Washable Gel Markers, and 1 Built-In Flip Out Kickstand. Requires 3 AA batteries (not included).', name: 'Crayola Ultimate Light Board - White, Kids Tracing & Drawing Board, Birthday & Easter Gift for Boys & Girls, Kids Toys,', price: 'SAR: 1530', image: './Assests/Crayola.jpg' },
+        //     { age: '24 - 36 Months', gender: 'boy',description: 'Features a push-along truck with a tip function, a push-along toy excavator with a rotating digger, and a boulder that kids can open up', name: 'LEGO DUPLO Town Truck & Tracked Excavator Construction Vehicle 10931 Toy for Toddlers 2-4 Years Old Girls & Boys, Fine Motor Skills Development and Learning Toy', price: 'SAR: 1590', image: './Assests/LEGO.jpg' },
+        //     { age: '24 - 36 Months', gender: 'boy',description: '18 PIECE PLAY SET: Includes 18 realistic tools and accessories with a working tape measure, perfectly sized for small hands to enjoy imaginative play.', name: 'John Deere 18 Piece Deluxe Tool Box, Construction Playset with Tape Measure and Tools, Interactive Building Toys, Preschool Toys for Boys', price: 'SAR: 1530', image: './Assests/John.jpg' },
+        //     { age: '24 - 36 Months', gender: 'girl',description: 'CRAYOLA ULTIMATE LIGHT BOARD: Features Crayola Light Up Drawing Tablet with 3 Light Effects Settings, 1 Removeable Tracing Panel, 6 Mini Washable Gel Markers, and 1 Built-In Flip Out Kickstand. Requires 3 AA batteries (not included).', name: 'Hasbro Gaming Candy Land Disney Princess Edition Preschool Board Game, 2-3 Players, Kids Easter Basket Stuffers or Family Gifts, Ages 3+ (Amazon Exclusive)', price: 'SAR: 1530', image: './Assests/Hasbro.jpg' },
+        //     { age: '24 - 36 Months', gender: 'girl',description: 'Features a push-along truck with a tip function, a push-along toy excavator with a rotating digger, and a boulder that kids can open up', name: 'Ravensburger World of Disney Eye Found It Card Game for Boys & Girls Ages 3 and Up - A Fun Family Game Youll Want to Play Again and Again', price: 'SAR: 1430', image: './Assests/Ravensburger.jpg' },
+        //     { age: '24 - 36 Months', gender: 'girl',description: '18 PIECE PLAY SET: Includes 18 realistic tools and accessories with a working tape measure, perfectly sized for small hands to enjoy imaginative play.', name: 'Wonder Forge Disney Princess Enchanted Cupcake Party Game For Girls & Boys Age 3 & Up - A Fun & Fast Matching Game You Can Play Over & Over (1088)', price: 'SAR: 1630', image: './Assests/Wonder.jpg' },
+
+        //     { age: '3 - 5 Years', gender: 'boy',description: 'AMAZING LIGHT UP WHEELS - Extra bright LEDs in all 3 wheels begin flashing even at slower speeds and provide a super cool light effect during day and nighttime. Your kids will absolutely love it and you can be assured that when its getting dark your kids can still enjoy a smooth, safe ride outside on their three wheel scooter', name: 'Kicksy - Kids Scooter - Toddler Scooter for Kids 2-5 Adjustable Height - 3 Wheel Scooter for Kids Ages 3-5 Boys & Girls - Kids Three Wheel Scooter with Light Up LED Wheels', price: 'SAR: 1530', image: './Assests/Kicksy.jpg' },
+        //     { age: '3 - 5 Years', gender: 'boy',description: 'This LEGO City police toy for kids Ages 5+ features a police motorbike toy, a red race car toy getaway vehicle, officer and crook minifigures', name: 'LEGO City Police Bike Car Chase 60392, Toy with Racing Vehicle & Motorbike Toys for 5 Plus Year Olds, Kids Gift Idea, Set Featuring 2 Officer Minifigures', price: 'SAR: 1530', image: './Assests/LEGOo.jpg' },
+        //     { age: '3 - 5 Years', gender: 'boy',description: 'STURDY AND DURABLE: Built with high-quality materials, this tool bench for toddlers 3-5 is designed to withstand the energetic play of young children. The sturdy construction ensures that it can endure rough handling and last for a long time, making it a reliable playset that can be passed down to siblings or friends. Whether your child dreams of being a carpenter, mechanic, or engineer, this kids tool bench with 175 pieces will be their go-to playset.', name: 'Kids Tool Bench, Toddler Workbench Playset and Tool Set, Play Tool Bench for Toddlers 3-5, Toy Work Bench with Realistic Construction Tool Set and Accessories, Birthday Gift for Boys Girls Age 3-5', price: 'SAR: 1530', image: './Assests/Kids.jpg' },
+        //     { age: '3 - 5 Years', gender: 'girl',description: '', name: 'Disney Princess Matching Game by Wonder Forge | For Boys & Girls Age 3 to 5 | A Fun & Fast Disney Memory Game for Kids | Cinderella, Jasmine, Mulan, and more', price: 'SAR: 1530', image: './Assests/Disney.jpg' },
+        //     { age: '3 - 5 Years', gender: 'girl',description: '', name: 'Hasbro Gaming Yahtzee Jr.: Disney Princess Edition Board Game, 2-4 Players, Matching Game for Preschoolers, Kids Easter Basket Stuffers, Ages 4+ (Amazon Exclusive)', price: 'SAR: 1530', image: './Assests/Princess.jpg' },
+        //     { age: '3 - 5 Years', gender: 'girl',description: '', name: 'Frozen 2 Matching Game by Wonder Forge | For Boys & Girls Age 3 to 5 | A Fun & Fast Memory Game for Kids | Anna, Elsa, Kristoff, Olaf, Sven, and more', price: 'SAR: 1530', image: './Assests/Frozen2.jpg' },
+
+        //     { age: '6 - 8 Years', gender: 'boy',description: 'Elegance At Its Finest: If you are passionate about sports cars, the MIEBELY genuine licensed replica of the McLaren 765LT will make a great addition to your RC car collection, impressing with its exquisite design, superb lines and performance!', name: 'MIEBELY Remote Control Car, McLaren Rc Cars Officially Licensed 1/12 Scale 7.4V 900mAh Toy Car with 12km/h Fast Model Car Headlight for Adults Kids Boys Age 6-12 Year Birthday Ideas Gift Green', price: 'SAR: 1530', image: './Assests/MIEBELY.jpg' },
+        //     { age: '6 - 8 Years', gender: 'boy',description: '2 BLASTER NERF FORTNITE DUAL PACK: This awesome multi-pack includes 2 special Nerf Fortnite dart blasters and 6 Nerf Elite foam darts. Its everything you need to start battling in outdoor games', name: 'NERF Fortnite Dual Pack Includes 2 Blasters (Flint-Knock & LP) and 6 Elite Foam Darts', price: 'SAR: 130', image: './Assests/NERF.jpg' },
+        //     { age: '6 - 8 Years', gender: 'girl',description: '2 BLASTER NERF FORTNITE DUAL PACK: This awesome multi-pack includes 2 special Nerf Fortnite dart blasters and 6 Nerf Elite foam darts. Its everything you need to start battling in outdoor games', name: 'NERF Fortnite Dual Pack Includes 2 Blasters (Flint-Knock & LP) and 6 Elite Foam Darts', price: 'SAR: 2530', image: './Assests/NERF.jpg' },
+        //     { age: '6 - 8 Years', gender: 'boy',description: '【Large Size Dartboard】25.5" is larger than ordinary dartboard, it is easier to hit the dart board and improve the hit rate. The darts are made of high quality soft fabric, with 12 plastic sticky balls and 4 colors (red, blue, green, yellow) with strong stickiness, the sticky balls can be easily and firmly attached to the dartboard and 2 hooks are provided as a gift , it is easy to install indoors and outdoors', name: '25.5" Large Kid Safety Dart Board Game with 12 Sticky Balls Set, Family Party Sports Outdoor Toy for 3 4 5 6 7 8 9 10 11 12 Year Old Boy Girl Adult Birthday', price: 'SAR: 130', image: './Assests/Jesitai.jpg' },
+        //     { age: '6 - 8 Years', gender: 'girl',description: '【Large Size Dartboard】25.5" is larger than ordinary dartboard, it is easier to hit the dart board and improve the hit rate. The darts are made of high quality soft fabric, with 12 plastic sticky balls and 4 colors (red, blue, green, yellow) with strong stickiness, the sticky balls can be easily and firmly attached to the dartboard and 2 hooks are provided as a gift , it is easy to install indoors and outdoors', name: '25.5" Large Kid Safety Dart Board Game with 12 Sticky Balls Set, Family Party Sports Outdoor Toy for 3 4 5 6 7 8 9 10 11 12 Year Old Boy Girl Adult Birthday', price: 'SAR: 1530', image: './Assests/Jesitai.jpg' },
+
+        //     { age: '9 - 11 Years', gender: 'boy',description: 'Perfect Gifts for Kids: This STEM Kit for kids age 8-10 comes with all of the parts you need to build different STEM toys, it is a great gifts for boys and girls ages 6 7 8 9 10 11 12 13 Years Old and up,for every occasion, birthday , Christmas and activities.', name: '10 in 1 STEM Kits for Kids 8-10-12, Science Crafts Building Kits, Toys for Ages 8-13, Gifts for 8 9 10 11 12 13 Year Old Boys and Girls, Wooden 3D Puzzles, Educational Projects', price: 'SAR: 1530', image: './Assests/Building.jpg' },
+        //     { age: '9 - 11 Years', gender: 'boy',description: 'Easy to Assemble: Includes Mini Screwdriver and detailed instructions make it much easier and convenient to assemble the models. Includes everything needed for easy snap-fit / screw-together assembly.', name: '9 in 1 STEM Kits for Kids 8-10-12, Toys for Ages 8-13, Gifts for 8 9 10 11 12 13 Year Old Boys and Girls, Science Robot Crafts Building Kits, Educational Engineering Experiments Projects', price: 'SAR: 1530', image: './Assests/STEM.jpg' },
+        //     { age: '9 - 11 Years', gender: 'girl',description: 'Easy to Assemble: Includes Mini Screwdriver and detailed instructions make it much easier and convenient to assemble the models. Includes everything needed for easy snap-fit / screw-together assembly.', name: '9 in 1 STEM Kits for Kids 8-10-12, Toys for Ages 8-13, Gifts for 8 9 10 11 12 13 Year Old Boys and Girls, Science Robot Crafts Building Kits, Educational Engineering Experiments Projects', price: 'SAR: 1530', image: './Assests/STEM.jpg' },
+
+        //     { age: '12+ Years', gender: 'boy',description: 'Its the classic UNO card game everyone loves, now pitting the forces of the Light Side and the Dark Side against each other! Perfect for Younglings and Master Jedi alike, ages 7 years and older', name: 'Mattel Games UNO Star Wars Card Game for Kids & Family with Themed Deck & Special Rule, 2-10 Players', price: 'SAR: 1530', image: './Assests/UNO.jpg' },
+        //     { age: '12+ Years', gender: 'boy',description: 'Arcade classic - rediscover this classic arcade experience with Pac-Man the board game', name: 'Buffalo Games - Pac-Man Game,10 years +', price: 'SAR: 530', image: './Assests/Buffalo.jpg' },
+        //     { age: '12+ Years', gender: 'boy',description: 'Useful toy to direct the goal!.', name: 'NERF Lumberjack Toss Axe Throw - Back-of-Door Axe Tossing Target with 2 Foam Axes - Great for Game Rooms or Kids Bedrooms', price: 'SAR: 330', image: './Assests/Lumberjack.jpg' },
+        //     { age: '12+ Years', gender: 'girl',description: 'Arcade classic - rediscover this classic arcade experience with Pac-Man the board game', name: 'Buffalo Games - Pac-Man Game,10 years +', price: 'SAR: 530', image: './Assests/Buffalo.jpg' },
+        //     { age: '12+ Years', gender: 'girl',description: 'Useful toy to direct the goal!.', name: 'NERF Lumberjack Toss Axe Throw - Back-of-Door Axe Tossing Target with 2 Foam Axes - Great for Game Rooms or Kids Bedrooms', price: 'SAR: 330', image: './Assests/Lumberjack.jpg' }
+        // ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+        const url = 'shop_toys.php';  // URL of the PHP script
+
+        fetch(url)
+            .then(response => response.json())
+            .then(dataFromServer => {
+                // Assuming dataFromServer is an array of product objects
+                dataFromServer.forEach(product => {
+                    dummyData.push(product);  // Append each product to the dummyData array
+                });
+
+                console.log('Updated dummyData:', dummyData);
+                // Optional: Update the DOM or perform other actions with the updated dummyData
+            })
+            .catch(error => {
+                console.error('Error fetching data:', error);
+            });
+    });
+
+
+    function handleItemClick(item) {
+    // Construct the URL for item details page with URL parameters
+    const url = `item_details.html?ID=${encodeURIComponent(item.ID)}`;
+
+    // Navigate to the item details page
+    window.location.href = url;
+}
+
+        // Event listener for Next button
+        document.getElementById('nextButton').addEventListener('click', function () {
+            // Check if either radio button is selected
+            if (document.getElementById('boy').checked || document.getElementById('girl').checked) {
+                document.querySelector('.additional-buttons').style.display = 'inline-block';
+                document.getElementById('nextButton').style.display = 'none';
+                document.getElementById('backButton').style.display = 'inline-block';
+            } else {
+                alert('Please select Boy or Girl.');
+            }
+        });
+
+        // Event listener for Back button
+        document.getElementById('backButton').addEventListener('click', function () {
+            document.querySelector('.additional-buttons').style.display = 'none';
+            document.getElementById('nextButton').style.display = 'inline-block';
+            document.getElementById('backButton').style.display = 'none';
+        });
+
+        // Event listener for age group selection
+        document.querySelectorAll('input[name="additional"]').forEach(function (radio) {
+            radio.addEventListener('change', function () {
+                // Find the selected data from the dummyData array
+                const selectedGender = document.querySelector('input[name="gender"]:checked').id; // 'boyButton' or 'girlButton'
+                const selectedAge = document.querySelector('input[name="additional"]:checked').value;
+                const selectedData = dummyData.filter(item => item.age === selectedAge && item.gender === selectedGender);
+
+                // Update the content with selected data
+                const dummyDataContainer = document.getElementById('dummyData');
+                dummyDataContainer.innerHTML = ''; // Clear previous content
+
+                selectedData.forEach(item => {
+                    const card = document.createElement('div');
+                    card.classList.add('toy-card');
+
+                    const image = document.createElement('img');
+                    image.src = item.image;
+                    image.alt = item.name;
+                    image.addEventListener('click', () => {
+                        handleItemClick(item);
+                    });
+
+                    const info = document.createElement('div');
+                    info.classList.add('toy-info');
+
+                    const name = document.createElement('p');
+                    name.textContent = ` ${item.name}`;
+
+                    const price = document.createElement('p');
+                    price.textContent = `${item.price}`;
+
+                    // const description = document.createElement('p');
+                    // description.textContent = ` ${item.description}`;
+                    const addToCartButton = document.createElement('button');
+                    addToCartButton.textContent = 'Add to Cart';
+                    addToCartButton.classList.add('add-to-cart-button');
+                    addToCartButton.addEventListener('click', () => {
+                        // You can add your add to cart logic here
+                        const ID = item.ID; // Make sure item.productID is defined
+                        const quantity = 1; // Default quantity, modify as needed
+                        fetch('./php/add_to_cart.php', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/x-www-form-urlencoded',
+                            },
+                            body: `productID=${ID}&quantity=${quantity}`
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            alert(data.message); // Alert with the response message
+                        })
+                        .catch(error => console.error('Error adding to cart:', error));
+                        });
+                        // alert(`Added ${item.name} to cart!`);
+
+                    info.appendChild(name);
+                    info.appendChild(price);
+                    // info.appendChild(description);
+
+                    card.appendChild(image);
+                    card.appendChild(info);
+                    info.appendChild(addToCartButton);
+
+                    dummyDataContainer.appendChild(card);
+                });
+            });
+        });
+    </script>
+
+</body>
+
+</html>

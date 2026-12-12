@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<!-- Done by Farah-->
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Checkout</title>
+    <style type="text/css">
+
+.header { 
+    background-color: #17103F;
+    border-bottom-style: double;
+    border-bottom-color: #EDEFF5;
+}
+
+.Hbody{
+    background-color: #EDEFF5;
+    font-Family: arial, helvetica , sans-serif;
+    overflow: scroll ;		
+}
+
+.Hplogo{
+    position : relative;
+    left: 1.8%;
+    top: 3%;
+}
+
+.Hnav{ position: relative;
+    left: 25%;
+    bottom: .9em;	
+    display: inline;
+}
+
+.Hlinks{
+    position: relative;
+    padding-right: 40px;
+    padding-left: 40px;
+    text-decoration: none;
+    color: #EDEFF5;
+    font-size:1.2em;
+    font-weight: 600;
+}
+
+.Hlinks:hover{ 
+    background-color: #B57AE9;
+    color: #EDEFF5;
+}
+
+.searchdiv{ position : absolute;
+    right: 30%;
+    top: 3%;
+    border: none;
+    display: flex;
+}
+
+.searchtext{
+    width: 450px;
+    height: 31px ;
+}
+
+.searchbutton{
+    background-color: #EDEFF5;
+    color: #313146;
+    float: right;
+    padding: 5px 10px;
+    margin-right: 16px;
+    margin-left: 1.8px;
+    margin-top: 2.2px;
+    font-size: 12px;
+    font-weight: bold;
+    height: 33.5px;
+    border: none;
+    cursor: pointer;
+}
+
+.signbutton{
+    position : absolute;
+    right: 7%;
+    top: 3.1%;
+}
+
+.cart{
+    position : absolute;
+    right: 3.5%;
+    top: 3.1%;
+}
+
+
+
+footer{
+    position: relative;
+    top: 100%;
+    width: 100%;
+    background-color:#17103F;
+    color:#EDEFF5 ;
+    font-size:.9em;
+    text-align: center;
+    
+}
+
+
+
+
+*, *:before, *:after{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: istok-web, sans-serif;
+  }
+  
+  .container {
+    background: #FFF;
+    padding: 2em;
+    width: 33%;
+    min-width: 25em;
+    margin: 0 auto; 
+
+    position : relative;
+    background-color: #17103F;
+    border-radius:10px;
+    color: #EDEFF5;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    box-shadow:0 0 40px -10px #000;
+
+    
+}
+
+  
+  ul{
+    list-style-type: none;
+  }
+  
+  h3, h4{
+    color: #17103F;
+  }
+  h3{
+    text-transform: uppercase;
+    font-size: 1.4em;
+    line-height: 2em;
+  }
+  h4{
+    line-height: 3.5em;
+  }
+  
+  li{
+    margin-bottom: .8em;
+    zoom: 1;
+  }
+  li:after{
+    content: "";
+    display: table;
+    clear: both;
+  }
+  
+  input{
+    border: 1px solid #17103F;
+    padding: .7em;
+    height: 3em;
+    width: 100%;
+  }
+  [type="checkbox"]{
+    width: auto;
+  height: 100%;  
+  }
+  label{
+    float: left;
+    width: 90%;
+    font-size: .9em;
+    font-weight: bold;
+    color: #444;
+  }
+  
+  select{
+    font-size: 0.6em;
+    width: 100%;
+    height: 4.1em;
+  }
+  
+  .phoneBox{
+    width: 25%;
+    margin-right: 4.1666666666%;
+    margin-left: 4.1666666666%;
+    float: left;
+    position:relative;
+    padding: .8em 0;
+  }
+  .phoneBox:after{
+    content: "-";
+    position: absolute;
+    z-index: 1000;
+    right: -17%;
+    top: 33%;
+  }
+  .phoneBox:last-child:after{
+    content: "";
+    display: none;
+  }
+  .btn{
+    font-size: 1em;
+    font-weight: bold;
+    background: #4CAF50;
+    border-radius: .25em;
+    color: #fff;
+    width: 50%;
+    min-width: 12em;
+    max-width: 16em;
+    margin: 1em auto;
+    display: block;
+  }
+
+  .paymentInformation h3{
+    color: #EDEFF5;
+  }
+
+  .deliveryAddress h3{
+    color: #EDEFF5;
+  }
+  
+  .paymentInformation a{
+    text-decoration: none;
+  }
+  .paymentInformation a:hover{
+    color: #17103F;
+  }
+  .subscriberAgreement a{
+    color: #17103F;
+  }
+  /* -- the grid -- */
+  [class*="col-span"]{
+    float: left;
+    padding: 0 .4em;   
+  }
+  
+  .col-span-33{
+    width: 33%;
+  }
+  .col-span-50{
+    width: 50%;
+  }
+  .col-span-66{
+    width: 66%;
+  }
+  .col-span-100{
+    width: 100%;
+  }
+  
+  
+  
+  .thickGrayDblBorder{ 
+    border: 8px solid #ccc;
+    outline: 1px solid #999;  
+  }
+  
+  .smallPrint{ 
+    font-size: .6em;
+    color: #666;
+  }
+  .smallPrint p{
+    margin-bottom: 1.5em;
+  }
+  
+  .grayBg{
+    background: #ccc;
+  }
+  
+  .fauxTable {
+    display: table;
+    padding: .8em 1em .5em  1em;
+  }
+  
+  .fauxTableCell.vertMiddle{
+     display: table-cell;
+     vertical-align: middle;
+  }
+  .fauxTableCell.horMiddle{
+    text-align: center;
+  }
+  
+  .overRide-floatRight{
+    float: right !important;
+  }
+  
+  .overRide-width85{
+    width: 85% !important;
+    
+  }
+  .overRide-width10{
+    width: 15% !important;
+  }
+  .overRide-noHeight{
+    height: auto !important;
+  }
+  
+  .centerHor{
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  
+
+    </style>
+</head>
+	  
+	  
+   <body class="Hbody">
+   
+   <header class="header">
+	   <a href="index.php"><img src="Images/logo_white_font.png" alt="GameXplore" width="230" height="140" class="Hplogo"></a>
+	   <div> <nav class="Hnav">
+	   <a href="index.php#AboutUs" class="Hlinks">About Us</a>
+	   <a href="shop_toys.html" class="Hlinks">Shop Toys</a>
+	   <a href="Shop_Egmae_toys.html" class="Hlinks">Shop E-games</a>
+	    <a href="ContactUs.html" class="Hlinks">Contact Us</a>
+	   </nav>
+	   <div class="searchdiv"> <form action="#"> 
+		   <input type="text" placeholder="Looking for something specific?.." size="20" class="searchtext" >
+		   <button type="submit" class="searchbutton" >Search</button>
+		   </form></div>
+		   <div> <a href="signup.php" class="signbutton" >
+			   <img src="Images/sign in icon.png" alt="sign up" width="29" height="25" title="Sign up / Register">
+			   </a></div>
+		<div><a href="Cart.html" class="cart">
+			<img src="Images/cart.png" alt="Shopping bag" width="31" height="27" title="Shopping cart"></a></div>
+	   </div>
+	   
+   </header>
+
+
+	
+
+   <div class="shoppingCart-header">
+    <h1 style="text-align: center;">Checkout</h1>
+    <hr>
+</div>
+<div class="container">
+
+    <section class="paymentInformation">
+      <form method="post" action="./php/pay.php">
+      <h3>Payment Information</h3>
+      <ul>
+        
+        <li>
+          <div class="col-span-100">
+            <input type="text" id="nameOnCard" name="nameOnCard" placeholder="Name on Card" required/>
+          </div>
+        </li>
+        <li>
+          <div class="col-span-100">
+            <input type="text" id="cardNumber" name="cardNumber" placeholder="Credit Card #" required/>
+          </div>
+        </li>
+        
+        <li>
+          <div class="col-span-50">
+            <select class="thickGrayDblBorder" id="expMonth" name="expMonth" required>
+                <option value="-1">Expiration Month</option>
+                <!-- JavaScript will populate this -->
+            </select>
+        </div>
+        <div class="col-span-50">
+            <select class="thickGrayDblBorder" id="expYear" name="expYear" required>
+                <option value="-1">Expiration Year</option>
+                <!-- JavaScript will populate this -->
+            </select>
+        </div>
+        
+        </li>
+        <li>
+          <div class="col-span-50">
+            <input type="text" id="securityCode" name="securityCode" placeholder="Security Code" required/>
+          </div>
+          <div class="col-span-50">
+              <a href="#" class="smallPrint whatIsThis">What is this?</a>
+              <img src="https://s.cdpn.io/6209/cc_Icon.png" />
+          </div>
+        </li>
+        <p class="smallPrint col-span-100">
+          Charge my credit card $12.00 total for the first 12 weeks of my Wall Street Journal subscription. Thereafter, service will continue and my credit card will be charged monthly at the prevailing rate, currently $26.99. Sales tax may apply. I will be notified in advance of any price increase. For questions about my subscription or to discontinue, I can call Customer Service at 1-800-JOURNAL (568-7625).
+        </p>
+      </ul>
+    </section>
+    
+    <section class="deliveryAddress">
+      <h3>Delivery Address</h3>
+      <ul>
+        <li>
+          <div class="col-span-33">
+            <input type="text" id="shipHouseNumber" name="shipHouseNumber" placeholder="House #" required/> 
+          </div>
+          <div class="col-span-66">
+            <input type="text" id="shipStreetName" name="shipStreetName" placeholder="Street Name" required />
+          </div>
+        </li>
+        
+        <li>
+          <div class="col-span-100">
+           <input type="text" id="shipAddress2" name="shipAddress2" placeholder="Apt / Suite / Floor # (if applicable)" required/>
+          </div>
+          </li>
+        <li>
+          <div class="col-span-100">
+          <input type="text" id="shipCity" name="shipCity" placeholder="City" required/>
+          </div>
+          </li>
+        <li>
+          <div class="col-span-50">
+          <select class="thickGrayDblBorder" id="shipState" name="shipState" >
+            <option value="-1">State</option>
+          </select>
+          </div>
+          <div class="col-span-50">
+          <input type="text" id="shipZip" name="shipZip" placeholder="Zipcode" required/>
+          </div>
+          </li>
+      
+    </section>
+    
+    
+    
+          <div class="col-span-100">
+            <input type="submit" class="btn" id="btnComplete" name="btnComplete" value="Complete Purchase »" />
+          </div>
+        </form>
+          </li>
+        <li>
+          
+    
+  </div>
+
+
+
+   <footer>
+   <p> &copy Copyright GameXplore All Rights Reserved. </p>
+   </footer>
+    <script>
+    // Populate the month dropdown
+    const monthSelect = document.getElementById('expMonth');
+    const months = ["January", "February", "March", "April", "May", "June",
+                    "July", "August", "September", "October", "November", "December"];
+    months.forEach((month, index) => {
+        const option = document.createElement('option');
+        option.value = index + 1; // Month number (1-12)
+        option.textContent = month;
+        monthSelect.appendChild(option);
+    });
+
+    // Populate the year dropdown
+    const yearSelect = document.getElementById('expYear');
+    const currentYear = new Date().getFullYear();
+    for (let year = currentYear; year <= currentYear + 10; year++) {
+        const option = document.createElement('option');
+        option.value = year;
+        option.textContent = year;
+        yearSelect.appendChild(option);
+    }
+</script>
+   
+   </body>
+   </html>
+	 

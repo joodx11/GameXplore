@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+
+<!-- Done by Sara Alzahrani-->
+
+<html>
+   <head>
+      <meta charset="utf-8">
+      <title>Contact Us</title>
+	  <style type="text/css">
+	   .header { 
+			background-color: #17103F;
+			border-bottom-style: double;
+			border-bottom-color: #EDEFF5;
+	  }
+	  
+	  .Hbody{
+			background-color: #EDEFF5;
+			font-Family: arial, helvetica , sans-serif;
+				
+	  }
+	  
+	  .Hplogo{
+			position : relative;
+			left: 1.8%;
+			top: 3%;
+	  }
+	  
+	  .Hnav{ position: relative;
+			left: 25%;
+			bottom: .9em;	
+			display: inline;
+	  }
+	  
+	  .Hlinks{
+			position: relative;
+			padding-right: 40px;
+			padding-left: 40px;
+			text-decoration: none;
+			color: #EDEFF5;
+			font-size:1.2em;
+			font-weight: 600;
+	  }
+	  
+	  .Hlinks:hover{ 
+			background-color: #B57AE9;
+			color: #EDEFF5;
+	  }
+	  
+	  .searchdiv{ position : absolute;
+			right: 30%;
+			top: 3%;
+			border: none;
+			display: flex;
+	  }
+	  
+	  .searchtext{
+			width: 450px;
+			height: 31px ;
+	  }
+	  
+	  .searchbutton{
+			background-color: #EDEFF5;
+			color: #313146;
+			float: right;
+			padding: 5px 10px;
+			margin-right: 16px;
+			margin-left: 1.8px;
+			margin-top: 2.2px;
+			font-size: 12px;
+			font-weight: bold;
+			height: 33.5px;
+			border: none;
+			cursor: pointer;
+	  }
+	  
+	  .signbutton{
+		    position : absolute;
+		    right: 7%;
+		    top: 3.1%;
+	  }
+	  
+	  .cart{
+			position : absolute;
+			right: 3.5%;
+			top: 3.1%;
+	  }
+	  
+	  .container{
+			position : relative;
+			top: 1.5%;
+			background-color: #17103F;
+			margin: auto;
+			width: 400px;
+			height: 500px;
+			border-radius:10px;
+			color: #EDEFF5;
+			margin-top: 10px;
+			margin-bottom: 10px;
+			box-shadow:0 0 40px -10px #000;
+	  }  
+	 .input{
+			color:#EDEFF5;
+			width:100%;
+			padding:10px;
+			box-sizing:border-box;
+			background:none;
+			outline:none;
+			resize:none;
+			border:0;
+			font-family:'Montserrat',sans-serif;
+			transition:all .3s;
+			border-bottom:2px solid #bebed2;
+	}	
+
+	.input:focus {
+			color:#EDEFF5;
+			font-size: .899em;
+
+}
+
+	.indent{
+			position : relative;
+			left: 2%;
+}
+
+	.contact{
+			position : relative;
+			top: 1.5%;
+			text-align: center;
+			background-color:#17103F;
+}
+	footer{
+			position: absolute;
+			top: 100%;
+			width: 100%;
+			background-color:#17103F;
+	        color:#EDEFF5 ;
+			font-size:.9em;
+			text-align: center;
+			
+	}
+	
+	.send{
+			float:center;
+			position: absolute;
+			left: 40%;
+			bottom: 20%;
+			border-radius: 8px;
+			font-Family: sans-serif;
+			font-weight: bold;
+			text-align: right;
+			width: 80px;
+			height: 36px;
+	}
+	  
+	  </style>
+	  </head>
+	  
+	  
+   <body class="Hbody">
+   
+   <header class="header">
+	   <a href="index.php"><img src=".\Assests\logo_white_font.png" alt="GameXplore" width="230" height="140" class="Hplogo"></a>
+	   <div> <nav class="Hnav">
+	   <a href="index.php#AboutUs" class="Hlinks">About Us</a>
+	   <a href="shop_toys.html" class="Hlinks">Shop Toys</a>
+	   <a href="Shop_Egmae_toys.html" class="Hlinks">Shop E-games</a>
+	    <a href="#" class="Hlinks">Contact Us</a>
+	   </nav>
+	   <div class="searchdiv"> <form action="#"> 
+		   <input type="text" placeholder="Looking for something specific?.." size="20" class="searchtext" >
+		   <button type="submit" class="searchbutton" >Search</button>
+		   </form></div>
+		   <div> <a href="signup.php" class="signbutton" >
+			   <img src=".\Assests\sign in icon.png" alt="sign up" width="29" height="25"  title="Sign up / Register">
+			   </a></div>
+		<div><a href="Cart.php" class="cart">
+			<img src=".\Assests\cart.png" alt="Shopping bag" width="31" height="27" title="Shopping cart"></a></div>
+	   </div>
+	   
+   </header>
+  
+   <div class="container">
+    <div class="contact">
+        <h1>Contact Us</h1>
+        <p>We would love to hear from you!</p>
+    </div>
+    <form action="./php/submit_contact.php" method="post">
+        <p class="indent"><label>Name: <input type="text" id="name_input" name="name" placeholder="My name is..." class="input" required></label></p>
+        <p class="indent"><label>Email: <input type="Email" id="email_input" name="email" placeholder="Let us know how to contact you back.." class="input" required></label></p>
+        <p class="indent"><label>Comment: <textarea id="comment_input" name="comment" placeholder="What would you like to tell us.." class="input"></textarea></label></p>
+        <input type="submit" value="Send" class="send">
+    </form>
+</div>
+
+
+   <footer>
+   <p> &copy Copyright GameXplore All Rights Reserved. </p>
+   </footer>
+   
+   
+   </body>
+   </html>
+	 
